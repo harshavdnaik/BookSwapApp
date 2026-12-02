@@ -9,6 +9,7 @@ import {
   where,
   serverTimestamp,
   runTransaction,
+  updateDoc,
 } from "firebase/firestore";
 
 // --------------------------------------------------
@@ -446,6 +447,59 @@ export async function releaseOfferedBook(request) {
       status: "available",
     });
   });
+
+  return true;
+}
+
+// --------------------------------------------------
+// UPDATE BOOK LISTING
+// --------------------------------------------------
+
+export async function updateBook(bookId, bookData) {
+  const user = auth.currentUser;
+
+  if (!user) {
+    throw new Error("Please log in first.");
+  }
+
+  if (!bookId) {
+    throw new Error("Book ID is missing.");
+  }
+
+  const bookRef = doc(db, "books", bookId);
+
+  // Verify that the listing exists.
+  const bookSnapshot = await getDoc(bookRef);
+
+  if (!bookSnapshot.exists()) {
+    throw new Error("Book listing not found.");
+  }
+
+  const existingBook = bookSnapshot.data();
+
+  // Only the owner can edit the listing.
+  if (existingBook.ownerId !== user.uid) {
+    throw new Error("You can only edit your own listings.");
+  }
+
+  // Do not edit reserved books.
+  if (existingBook.status !== "available") {
+    throw new Error("Only available listings can be edited.");
+  }
+
+  const updatedData = {
+    title: bookData.title.trim(),
+    author: bookData.author.trim(),
+    subject: bookData.subject || "",
+    semester: bookData.semester || "",
+    price: Number(bookData.price || 0),
+    condition: bookData.condition || "Good",
+    listingType: bookData.listingType,
+    description: bookData.description || "",
+    imageUrl: bookData.imageUrl || "",
+  };
+
+  await updateDoc(bookRef, updatedData);
 
   return true;
 }

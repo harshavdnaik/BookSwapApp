@@ -72,15 +72,27 @@ _The structure above is a simplified overview. Update it to match the actual fol
 
 ### Installation
 
-1. Install dependencies:
+1. Clone the repository:
+
+```bash
+git clone https://github.com/harshavdnaik/BookSwapApp.git
+```
+
+2. Navigate to the project folder:
+
+```bash
+cd BookSwapApp
+```
+
+3. Install dependencies:
 
 ```bash
 npm install
 ```
 
-2. Configure your own Firebase project and Cloudinary upload settings. Do not use another developer's credentials.
+4. Configure your own Firebase project and Cloudinary upload settings. Do not use another developer's credentials.
 
-3. Start the Expo development server:
+5. Start the Expo development server:
 
 ```bash
 npx expo start
