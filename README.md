@@ -31,16 +31,6 @@ Instead of relying on informal group chats or searching for books manually, stud
 | Cloud Firestore         | Store users, books, and requests |
 | Cloudinary              | Book image uploads and hosting   |
 
-## 📱 Application Screenshots
-
-| Home Screen                           | Book Details                                   |
-| ------------------------------------- | ---------------------------------------------- |
-| ![Home Screen](screenshots/home.jpeg) | ![Book Details](screenshots/book-details.jpeg) |
-
-| Add Book                               | My Listing                                 |
-| -------------------------------------- | ------------------------------------------ |
-| ![Add Book](screenshots/add-book.jpeg) | ![My Listing](screenshots/my-listing.jpeg) |
-
 ## 🏗️ How It Works
 
 1. A student registers or logs in.
@@ -69,7 +59,34 @@ BookSwapApp/
 └── README.md
 ```
 
-##
+_The structure above is a simplified overview. Update it to match the actual folders and files in your repository._
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Node.js and npm
+- Expo-compatible development environment
+- Firebase account
+- Cloudinary account
+
+### Installation
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Configure your own Firebase project and Cloudinary upload settings. Do not use another developer's credentials.
+
+3. Start the Expo development server:
+
+```bash
+npx expo start
+```
+
+Follow the Expo instructions to run the application on a compatible device or emulator.
 
 ## 📌 Project Scope
 
